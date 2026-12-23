@@ -29,10 +29,7 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: reactivecircus/android-sdk-action@v1
-        with:
-          api-key: ''
-          platform: '33'
+        uses: android-actions/setup-android@v3
 
       - name: Accept Android licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
