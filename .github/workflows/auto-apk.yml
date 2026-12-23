@@ -41,9 +41,22 @@ jobs:
         run: |
           cd frontend
           npx cap add android
-      - name: Copy manifest template
+      - name: Add camera and notification permissions
         run: |
-          cp frontend/android-manifest-template.xml frontend/android/app/src/main/AndroidManifest.xml
+          python3 - <<'EOF'
+          p = 'frontend/android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          perms = ('    <uses-permission android:name="android.permission.CAMERA" />\n'
+                   '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
+                   '    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />\n')
+          if 'android.permission.CAMERA' not in s:
+              s = s.replace('</manifest>', perms + '</manifest>')
+              open(p, 'w').write(s)
+              print('permissions added')
+          else:
+              print('permissions already there')
+          EOF
+          head -20 frontend/android/app/src/main/AndroidManifest.xml
       - name: Sync Capacitor
         run: |
           cd frontend
